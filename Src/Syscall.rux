@@ -19,6 +19,11 @@ module Linux {
     const SYS_BRK: uint64 = 12u64;
     const SYS_GETPID: uint64 = 39u64;
     const SYS_EXIT: uint64 = 60u64;
+    const SYS_NANOSLEEP: uint64 = 35u64;
+    const SYS_CLOCK_GETTIME: uint64 = 228u64;
+
+    const CLOCK_REALTIME: int32 = 0i32;
+    const CLOCK_MONOTONIC: int32 = 1i32;
 
     // mmap protection and mapping flags used by Mmap.
     const PROT_READ: int32 = 1i32;
@@ -27,6 +32,12 @@ module Linux {
 
     const MAP_PRIVATE: int32 = 2i32;
     const MAP_ANONYMOUS: int32 = 32i32;
+
+    // Kernel-level time structures for low-level interaction.
+    struct Timespec {
+        tv_sec: int64;
+        tv_nsec: int64;
+    }
 
     @[Import(lib: "rux-linux")]
     extern {
@@ -101,6 +112,18 @@ module Linux {
 
     func Brk(addr: *opaque) -> int64 {
         return Syscall1(SYS_BRK, addr as uint64);
+    }
+
+    /*
+        Linux Time Functions (Passthrough to the Linux API)
+    */
+
+    func Nanosleep(req: *const Timespec, rem: *Timespec) -> int64 {
+        return Syscall2(SYS_NANOSLEEP, req as uint64, rem as uint64);
+    }
+
+    func ClockGetTime(clockId: int32, tp: *Timespec) -> int64 {
+        return Syscall2(SYS_CLOCK_GETTIME, clockId as uint64, tp as uint64);
     }
 
     // Linux reports syscall errors as -errno in the range -4095..-1.
