@@ -11,6 +11,7 @@ module Platform {
         Munmap,
         Read,
         Syscall1,
+        Syscall2,
         Stdin,
         Stdout,
         Write,
@@ -18,6 +19,8 @@ module Platform {
         MAP_PRIVATE,
         PROT_READ,
         PROT_WRITE,
+        SYS_NANOSLEEP,
+        SYS_CLOCK_GETTIME,
         SYS_EXIT
     };
 
