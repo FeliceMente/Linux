@@ -95,7 +95,7 @@ module Platform {
     }
 
     func Zero(ptr: *opaque, size: uint) {
-        Fill(ptr, size, 0);
+        Fill(ptr, size, 0i32);
     }
 
     func Compare(lhs: *const opaque, rhs: *const opaque, length: uint) -> uint {
